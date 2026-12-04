@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Conoce los servicios de cuidado y bienestar de Piel Serena.">
+    <title>Contacto | Piel Serena</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header class="cabecera-personalizada">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a class="marca" href="inicio.html">
+                <img class="logo" src="imagenes/logo.jpg" alt="Logo de Piel Serena">
+                <span class="nombre-marca">Piel Serena</span>
+            </a>
+            <nav aria-label="Menú principal">
+                <ul class="nav menu-personalizado">
+                    <li class="nav-item">
+                        <a class="nav-link" href="inicio.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeria.html">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link activo" href="contacto.html" aria-current="page">Contacto</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <section class="contacto-seccion">
+            <div class="text-center mb-5">
+                <span class="sobrelinea">CONTÁCTANOS</span>
+                <h1 class="titulo-contacto">Estamos para ayudarte</h1>
+                <p class="descripcion-contacto">
+                    Completa el formulario y cuéntanos
+                    qué tratamiento te interesa.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- INFORMACIÓN -->
+                <div class="col-12 col-lg-4">
+                    <div class="card tarjeta-informacion h-100">
+                        <div class="card-body p-4">
+                            <h2 class="h4 mb-4">Piel Serena</h2>
+                            <p>
+                                Estamos ubicados en
+                                Quilpué, Región de Valparaíso.
+                            </p>
+                            <p>
+                                Ofrecemos atención personalizada
+                                para el cuidado de tu piel.
+                            </p>
+                            <p class="mb-0">
+                                ¡Será un gusto atenderte!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORMULARIO -->
+                <div class="col-12 col-lg-8">
+                    <div class="card tarjeta-formulario">
+                        <div class="card-body p-4">
+                            <h2 class="h4 mb-4">Envíanos tu consulta</h2>
+
+                            <form id="formularioContacto" class="formulario-piel" action="#" method="post" novalidate>
+
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label etiqueta-campo">
+                                        Nombre completo
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="nombre"
+                                        name="nombre"
+                                        class="form-control campo-personalizado"
+                                        placeholder="Escribe tu nombre y apellido"
+                                        autocomplete="name"
+                                        minlength="3"
+                                        maxlength="80"
+                                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+"
+                                        title="Ingresa solamente letras y espacios"
+                                        required>
+                                    <div id="errorNombre" class="invalid-feedback">
+                                        Ingresa nombre y apellido.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="correo" class="form-label etiqueta-campo">
+                                        Correo electrónico
+                                    </label>
+                                    <input
+                                        type="email"
+                                        class="form-control campo-personalizado"
+                                        id="correo"
+                                        name="correo"
+                                        placeholder="ejemplo@correo.cl"
+                                        autocomplete="email"
+                                        required>
+                                    <div id="errorCorreo" class="invalid-feedback">
+                                        Ingresa un correo electrónico válido.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="telefono" class="form-label etiqueta-campo">
+                                        Teléfono
+                                    </label>
+                                    <input
+                                        type="tel"
+                                        id="telefono"
+                                        name="telefono"
+                                        class="form-control campo-personalizado"
+                                        placeholder="912345678"
+                                        inputmode="numeric"
+                                        autocomplete="tel"
+                                        pattern="[0-9]{9}"
+                                        maxlength="9"
+                                        title="Ingresa exactamente 9 números, sin +56 ni espacios"
+                                        required>
+                                    <div id="errorTelefono" class="invalid-feedback">
+                                        Ingresa un teléfono de 9 dígitos.
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="tipo-solicitud" class="form-label etiqueta-campo">
+                                        Tipo de solicitud
+                                    </label>
+                                    <select
+                                        id="tipo-solicitud"
+                                        name="tipo_solicitud"
+                                        class="form-select selector-personalizado"
+                                        required>
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="consulta">Consulta general</option>
+                                        <option value="reserva">Reserva de hora</option>
+                                        <option value="informacion">Información sobre tratamientos</option>
+                                        <option value="Compra">Compra</option>
+                                        <option value="Venta">Venta</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                    <div id="errorTipo" class="invalid-feedback">
+                                        Selecciona un tipo de solicitud.
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="mensaje" class="form-label etiqueta-campo">
+                                        Tu mensaje
+                                    </label>
+                                    <textarea
+                                        id="mensaje"
+                                        name="mensaje"
+                                        class="form-control mensaje-personalizado"
+                                        rows="5"
+                                        placeholder="Escribe tu consulta"
+                                        required></textarea>
+                                    <div id="errorMensaje" class="invalid-feedback">
+                                        Escribe un mensaje de al menos 5 caracteres.
+                                    </div>
+                                </div>
+
+                                <div id="mensajeEstado" class="alert d-none mb-3" role="alert"></div>
+
+                                <button type="submit" class="btn btn-lg w-100 boton-contacto">
+                                    Enviar consulta
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-personalizado text-center py-4">
+        <p class="mb-0">&copy; 2026 Piel Serena. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const formulario = document.getElementById("formularioContacto");
+        const nombre = document.getElementById("nombre");
+        const correo = document.getElementById("correo");
+        const telefono = document.getElementById("telefono");
+        const tipoSolicitud = document.getElementById("tipo-solicitud");
+        const mensaje = document.getElementById("mensaje");
+        const mensajeEstado = document.getElementById("mensajeEstado");
+
+        const errorNombre = document.getElementById("errorNombre");
+        const errorCorreo = document.getElementById("errorCorreo");
+        const errorTelefono = document.getElementById("errorTelefono");
+        const errorTipo = document.getElementById("errorTipo");
+        const errorMensaje = document.getElementById("errorMensaje");
+
+        const campos = [nombre, correo, telefono, tipoSolicitud, mensaje];
+
+        // Funciones de utilidad
+        function limpiarTexto(valor) {
+            return valor.trim().toLowerCase();
+        }
+
+        function normalizarEspacios(valor) {
+            return valor.trim().replace(/\s+/g, " ");
+        }
+
+        function esCorreoValido(valorCorreo) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valorCorreo.trim());
+        }
+
+        function mostrarEstado(texto, tipoAlerta) {
+            mensajeEstado.textContent = texto;
+            mensajeEstado.className = `alert alert-${tipoAlerta} mb-3`;
+        }
+
+        function actualizarEstadoCampo(campo, elementoError, esValido, mensajeError) {
+            campo.classList.toggle("is-invalid", !esValido);
+            campo.classList.toggle("is-valid", esValido);
+            if (elementoError) {
+                elementoError.textContent = esValido ? "" : mensajeError;
+            }
+        }
+
+        function actualizarTipoPorMensaje(textoMensaje) {
+            const normalizado = limpiarTexto(textoMensaje);
+
+            if (normalizado.includes("compra")) {
+                tipoSolicitud.value = "Compra";
+            } else if (normalizado.includes("venta")) {
+                tipoSolicitud.value = "Venta";
+            }
+        }
+
+        function validarNombre() {
+            const nombreLimpio = normalizarEspacios(nombre.value);
+            const partes = nombreLimpio.split(" ").filter(Boolean);
+            const soloLetras = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$/.test(nombreLimpio);
+            const valido = soloLetras && nombreLimpio.length >= 3 && partes.length >= 2;
+
+            actualizarEstadoCampo(
+                nombre,
+                errorNombre,
+                valido,
+                "Ingresa nombre y apellido."
+            );
+            return valido ? "" : "Ingresa nombre y apellido.";
+        }
+
+        function validarCorreo() {
+            const valido = esCorreoValido(correo.value);
+            actualizarEstadoCampo(
+                correo,
+                errorCorreo,
+                valido,
+                "Ingresa un correo electrónico válido."
+            );
+            return valido ? "" : "Ingresa un correo electrónico válido.";
+        }
+
+        function validarTelefono() {
+            const telefonoLimpio = telefono.value.trim();
+            const valido = /^[0-9]{9}$/.test(telefonoLimpio);
+            actualizarEstadoCampo(
+                telefono,
+                errorTelefono,
+                valido,
+                "Ingresa un teléfono de 9 dígitos."
+            );
+            return valido ? "" : "Ingresa un teléfono de 9 dígitos.";
+        }
+
+        function validarTipoSolicitud() {
+            const valido = tipoSolicitud.value !== "";
+            actualizarEstadoCampo(
+                tipoSolicitud,
+                errorTipo,
+                valido,
+                "Selecciona un tipo de solicitud."
+            );
+            return valido ? "" : "Selecciona un tipo de solicitud.";
+        }
+
+        function validarMensaje() {
+            const mensajeLimpio = mensaje.value.trim();
+            const valido = mensajeLimpio.length >= 5;
+            actualizarEstadoCampo(
+                mensaje,
+                errorMensaje,
+                valido,
+                "Escribe un mensaje de al menos 5 caracteres."
+            );
+            return valido ? "" : "Escribe un mensaje de al menos 5 caracteres.";
+        }
+
+        function validarFormulario() {
+            return [
+                validarNombre(),
+                validarCorreo(),
+                validarTelefono(),
+                validarTipoSolicitud(),
+                validarMensaje()
+            ].filter(Boolean);
+        }
+
+        // Restricciones en tiempo real
+        nombre.addEventListener("input", function () {
+            this.value = this.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]/g, "");
+        });
+
+        telefono.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "");
+        });
+
+        // Condicional al escribir en el campo de mensaje
+        mensaje.addEventListener("input", function () {
+            actualizarTipoPorMensaje(this.value);
+        });
+
+        // Validación al enviar
+        formulario.addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const errores = validarFormulario();
+
+            if (errores.length > 0) {
+                mostrarEstado(errores.join(" "), "danger");
+                return;
+            }
+
+            mostrarEstado(
+                "Formulario validado correctamente. Tu consulta para Piel Serena ha sido registrada.",
+                "success"
+            );
+
+            formulario.reset();
+            campos.forEach((campo) => {
+                campo.classList.remove("is-valid", "is-invalid");
+            });
+        });
+    </script>
+</body>
+</html>
