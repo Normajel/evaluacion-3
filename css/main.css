@@ -650,3 +650,43 @@ footer p { margin: 0; }
 
     .cta-inicio { padding: 30px 18px; }
 }
+
+        .tarjeta-galeria {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .tarjeta-galeria:hover {
+            transform: translateY(-3px);
+        }
+        .ventana-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 1050;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .ventana-modal.activa {
+            display: flex;
+        }
+        .caja-modal {
+            background: #ffffff;
+            border-radius: 12px;
+            max-width: 480px;
+            width: 100%;
+            padding: 24px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+        .btn-cerrar-modal {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            border: none;
+            background: transparent;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+        }
