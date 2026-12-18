@@ -24,7 +24,7 @@
                         <a class="nav-link" href="galeria.html">Galería</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="servicios.html">Servicios</a>
+                        <a class="nav-link" href="emprende.html">Emprende</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contacto.html">Contacto</a>
@@ -64,8 +64,8 @@
                  alt="Persona recibiendo un tratamiento facial">
             <div>
                 <h2>Cuida tu piel, regálate un momento</h2>
-                <p>Conoce nuestros tratamientos y encuentra el ideal para ti.</p>
-                <a href="servicios.html">Ver servicios</a>
+                <p>Descubre nuestra línea de cremas Piel Serena.</p>
+                <a href="servicios.html">Vende o compra nuestros productos</a>
             </div>
         </section>
 
@@ -95,6 +95,7 @@
         const textoOrientacion = document.getElementById("textoOrientacion");
         const botonesObjetivo = document.querySelectorAll(".btn-objetivo");
 
+        // Devuelve una sugerencia según el objetivo de cuidado elegido.
         function obtenerMensajeObjetivo(objetivo) {
             if (objetivo === "hidratacion") {
                 return "Ideal para piel tirante o deshidratada: revisa nuestros tratamientos faciales o agenda una asesoría en Contacto.";
@@ -103,11 +104,12 @@
                 return "Pensado para pieles delicadas o fatigadas: un protocolo suave o un masaje relajante puede ayudarte a desconectar.";
             }
             if (objetivo === "luminosidad") {
-                return "Enfocado en renovar y revitalizar: explora las fichas de Galería y consulta disponibilidad en Servicios.";
+                return "Enfocado en renovar y revitalizar: explora las fichas de Galería y conoce nuestros productos en Emprende.";
             }
             return "Selecciona una opción para ver una sugerencia inicial.";
         }
 
+        // Resalta el botón elegido y desmarca los demás.
         function marcarBotonActivo(botonSeleccionado) {
             botonesObjetivo.forEach((boton) => {
                 boton.classList.remove("active");
@@ -117,6 +119,7 @@
             }
         }
 
+        // Actualiza la sugerencia al elegir un objetivo.
         contenedorObjetivos.addEventListener("click", (evento) => {
             const boton = evento.target.closest(".btn-objetivo");
             if (!boton) return;

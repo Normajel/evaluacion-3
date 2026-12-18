@@ -24,7 +24,7 @@
                         <a class="nav-link activo" href="galeria.html" aria-current="page">Galería</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="servicios.html">Servicios</a>
+                        <a class="nav-link" href="emprende.html">Emprende</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contacto.html">Contacto</a>
@@ -185,6 +185,7 @@
         const detalleDuracion = document.getElementById("detalleDuracion");
         const detalleActivos = document.getElementById("detalleActivos");
 
+        // Muestra los detalles de la tarjeta seleccionada.
         function abrirModal(tarjeta) {
             detalleTitulo.textContent = tarjeta.dataset.titulo;
             detalleConsiste.textContent = tarjeta.dataset.consiste;
@@ -195,15 +196,18 @@
             modalDetalle.setAttribute("aria-hidden", "false");
         }
 
+        // Oculta la ventana de detalles.
         function cerrarModal() {
             modalDetalle.classList.remove("activa");
             modalDetalle.setAttribute("aria-hidden", "true");
         }
 
+        // Quita la tarjeta seleccionada de la página.
         function eliminarElemento(elemento) {
             elemento.remove();
         }
 
+        // Abre el detalle o elimina la tarjeta según el elemento pulsado.
         grillaGaleria.addEventListener("click", (evento) => {
             const botonEliminar = evento.target.closest(".btn-eliminar-foto");
             if (botonEliminar) {
@@ -221,6 +225,7 @@
             }
         });
 
+        // Cierra el detalle con el botón, fuera de la ventana o con Escape.
         btnCerrarDetalle.addEventListener("click", cerrarModal);
 
         modalDetalle.addEventListener("click", (evento) => {

@@ -24,7 +24,7 @@
                         <a class="nav-link" href="galeria.html">Galería</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="servicios.html">Servicios</a>
+                        <a class="nav-link" href="emprende.html">Emprende</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link activo" href="contacto.html" aria-current="page">Contacto</a>
@@ -38,8 +38,8 @@
         <section class="contacto-seccion">
             <div class="text-center mb-5">
                 <span class="sobrelinea">CONTÁCTANOS</span>
-                <h1 class="titulo-contacto">Estamos para ayudarte</h1>
-                <p class="descripcion-contacto">
+                <h1 class="titulo-contacto" id="tituloContacto">Estamos para ayudarte</h1>
+                <p class="descripcion-contacto" id="descripcionContacto">
                     Completa el formulario y cuéntanos
                     qué tratamiento te interesa.
                 </p>
@@ -70,7 +70,8 @@
                 <div class="col-12 col-lg-8">
                     <div class="card tarjeta-formulario">
                         <div class="card-body p-4">
-                            <h2 class="h4 mb-4">Envíanos tu consulta</h2>
+                            <h2 class="h4 mb-4" id="tituloFormulario">Envíanos tu consulta</h2>
+                            <noscript><p>Activa JavaScript para mostrar el formulario correspondiente a tu elección.</p></noscript>
 
                             <form id="formularioContacto" class="formulario-piel" action="#" method="post" novalidate>
 
@@ -133,7 +134,7 @@
                                     </div>
                                 </div>
 
-                                <div class="mb-3">
+                                <div class="mb-3" id="contenedorTipo">
                                     <label for="tipo-solicitud" class="form-label etiqueta-campo">
                                         Tipo de solicitud
                                     </label>
@@ -145,16 +146,15 @@
                                         <option value="">Selecciona una opción</option>
                                         <option value="consulta">Consulta general</option>
                                         <option value="reserva">Reserva de hora</option>
+                                        <option value="Venta">Vender productos</option>
+                                        <option value="Compra">Comprar productos</option>
                                         <option value="informacion">Información sobre tratamientos</option>
-                                        <option value="Compra">Compra</option>
-                                        <option value="Venta">Venta</option>
                                         <option value="otro">Otro</option>
                                     </select>
                                     <div id="errorTipo" class="invalid-feedback">
                                         Selecciona un tipo de solicitud.
                                     </div>
                                 </div>
-
                                 <div class="mb-4">
                                     <label for="mensaje" class="form-label etiqueta-campo">
                                         Tu mensaje
@@ -173,7 +173,7 @@
 
                                 <div id="mensajeEstado" class="alert d-none mb-3" role="alert"></div>
 
-                                <button type="submit" class="btn btn-lg w-100 boton-contacto">
+                                <button type="submit" id="botonEnviar" class="btn btn-lg w-100 boton-contacto">
                                     Enviar consulta
                                 </button>
                             </form>
@@ -197,32 +197,63 @@
         const mensaje = document.getElementById("mensaje");
         const mensajeEstado = document.getElementById("mensajeEstado");
 
+        // Adapta los textos del formulario al tipo de solicitud.
+        function actualizarFormulario() {
+            const esVenta = tipoSolicitud.value === "Venta";
+            const esCompra = tipoSolicitud.value === "Compra";
+            document.getElementById("tituloContacto").textContent = esVenta
+                ? "Solicita el catálogo de productos"
+                : esCompra ? "Contacta a una de nuestras asesoras" : "Estamos para ayudarte";
+            document.getElementById("descripcionContacto").textContent = esVenta
+                ? "Completa tus datos para solicitar información sobre la línea de cremas Piel Serena."
+                : esCompra
+                    ? "Completa tus datos y cuéntanos qué te gustaría saber sobre nuestras cremas."
+                    : "Completa el formulario y cuéntanos qué tratamiento te interesa.";
+            document.getElementById("tituloFormulario").textContent = esVenta
+                ? "Solicita tu catálogo"
+                : esCompra ? "Consulta a una asesora" : "Envíanos tu consulta";
+            document.getElementById("botonEnviar").textContent = esVenta
+                ? "Solicitar catálogo"
+                : "Enviar consulta";
+            mensaje.placeholder = esVenta
+                ? "Cuéntanos sobre tu interés en vender nuestros productos"
+                : esCompra ? "Cuéntanos qué productos te interesan" : "Escribe tu consulta";
+        }
+
+        actualizarFormulario();
+
+        // Actualiza el formulario y el estado del selector al cambiar la opción.
+        tipoSolicitud.addEventListener("change", function () {
+            actualizarFormulario();
+            mensajeEstado.className = "alert d-none mb-3";
+            if (tipoSolicitud.classList.contains("is-invalid") || tipoSolicitud.classList.contains("is-valid")) {
+                validarTipoSolicitud();
+            }
+        });
+
         const errorNombre = document.getElementById("errorNombre");
         const errorCorreo = document.getElementById("errorCorreo");
         const errorTelefono = document.getElementById("errorTelefono");
         const errorTipo = document.getElementById("errorTipo");
         const errorMensaje = document.getElementById("errorMensaje");
 
-        const campos = [nombre, correo, telefono, tipoSolicitud, mensaje];
-
-        // Funciones de utilidad
-        function limpiarTexto(valor) {
-            return valor.trim().toLowerCase();
-        }
-
+        // Elimina espacios sobrantes al principio, al final y entre palabras.
         function normalizarEspacios(valor) {
             return valor.trim().replace(/\s+/g, " ");
         }
 
+        // Comprueba el formato del correo electrónico.
         function esCorreoValido(valorCorreo) {
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valorCorreo.trim());
         }
 
+        // Muestra un mensaje de validación con el estilo indicado.
         function mostrarEstado(texto, tipoAlerta) {
             mensajeEstado.textContent = texto;
             mensajeEstado.className = `alert alert-${tipoAlerta} mb-3`;
         }
 
+        // Marca un campo como válido o inválido y actualiza su error.
         function actualizarEstadoCampo(campo, elementoError, esValido, mensajeError) {
             campo.classList.toggle("is-invalid", !esValido);
             campo.classList.toggle("is-valid", esValido);
@@ -231,16 +262,7 @@
             }
         }
 
-        function actualizarTipoPorMensaje(textoMensaje) {
-            const normalizado = limpiarTexto(textoMensaje);
-
-            if (normalizado.includes("compra")) {
-                tipoSolicitud.value = "Compra";
-            } else if (normalizado.includes("venta")) {
-                tipoSolicitud.value = "Venta";
-            }
-        }
-
+        // Comprueba que se ingresen nombre y apellido con letras.
         function validarNombre() {
             const nombreLimpio = normalizarEspacios(nombre.value);
             const partes = nombreLimpio.split(" ").filter(Boolean);
@@ -256,6 +278,7 @@
             return valido ? "" : "Ingresa nombre y apellido.";
         }
 
+        // Valida el correo y muestra su estado.
         function validarCorreo() {
             const valido = esCorreoValido(correo.value);
             actualizarEstadoCampo(
@@ -267,6 +290,7 @@
             return valido ? "" : "Ingresa un correo electrónico válido.";
         }
 
+        // Comprueba que el teléfono tenga nueve dígitos.
         function validarTelefono() {
             const telefonoLimpio = telefono.value.trim();
             const valido = /^[0-9]{9}$/.test(telefonoLimpio);
@@ -279,6 +303,7 @@
             return valido ? "" : "Ingresa un teléfono de 9 dígitos.";
         }
 
+        // Comprueba que se haya elegido un tipo de solicitud.
         function validarTipoSolicitud() {
             const valido = tipoSolicitud.value !== "";
             actualizarEstadoCampo(
@@ -290,6 +315,7 @@
             return valido ? "" : "Selecciona un tipo de solicitud.";
         }
 
+        // Comprueba que el mensaje tenga al menos cinco caracteres.
         function validarMensaje() {
             const mensajeLimpio = mensaje.value.trim();
             const valido = mensajeLimpio.length >= 5;
@@ -302,6 +328,7 @@
             return valido ? "" : "Escribe un mensaje de al menos 5 caracteres.";
         }
 
+        // Valida todos los campos y reúne los mensajes de error.
         function validarFormulario() {
             return [
                 validarNombre(),
@@ -312,21 +339,17 @@
             ].filter(Boolean);
         }
 
-        // Restricciones en tiempo real
+        // Permite solo letras y espacios mientras se escribe el nombre.
         nombre.addEventListener("input", function () {
             this.value = this.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]/g, "");
         });
 
+        // Permite solo números mientras se escribe el teléfono.
         telefono.addEventListener("input", function () {
             this.value = this.value.replace(/\D/g, "");
         });
 
-        // Condicional al escribir en el campo de mensaje
-        mensaje.addEventListener("input", function () {
-            actualizarTipoPorMensaje(this.value);
-        });
-
-        // Validación al enviar
+        // Valida el formulario e informa que el envío aún no está configurado.
         formulario.addEventListener("submit", function (evento) {
             evento.preventDefault();
 
@@ -338,14 +361,9 @@
             }
 
             mostrarEstado(
-                "Formulario validado correctamente. Tu consulta para Piel Serena ha sido registrada.",
-                "success"
+                "Formulario validado correctamente, pero no se ha enviado: el envío aún no está configurado.",
+                "warning"
             );
-
-            formulario.reset();
-            campos.forEach((campo) => {
-                campo.classList.remove("is-valid", "is-invalid");
-            });
         });
     </script>
 </body>
