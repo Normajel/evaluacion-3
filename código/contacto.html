@@ -169,6 +169,7 @@
                                     <div id="errorMensaje" class="invalid-feedback">
                                         Escribe un mensaje de al menos 5 caracteres.
                                     </div>
+                                    <div id="avisoTipo" class="form-text" role="status"></div>
                                 </div>
 
                                 <div id="mensajeEstado" class="alert d-none mb-3" role="alert"></div>
@@ -196,6 +197,7 @@
         const tipoSolicitud = document.getElementById("tipo-solicitud");
         const mensaje = document.getElementById("mensaje");
         const mensajeEstado = document.getElementById("mensajeEstado");
+        const avisoTipo = document.getElementById("avisoTipo");
 
         // Adapta los textos del formulario al tipo de solicitud.
         function actualizarFormulario() {
@@ -226,6 +228,7 @@
         tipoSolicitud.addEventListener("change", function () {
             actualizarFormulario();
             mensajeEstado.className = "alert d-none mb-3";
+            avisoTipo.textContent = "";
             if (tipoSolicitud.classList.contains("is-invalid") || tipoSolicitud.classList.contains("is-valid")) {
                 validarTipoSolicitud();
             }
@@ -347,6 +350,29 @@
         // Permite solo números mientras se escribe el teléfono.
         telefono.addEventListener("input", function () {
             this.value = this.value.replace(/\D/g, "");
+        });
+
+        // Selecciona compra o venta cuando el mensaje contiene esas palabras.
+        mensaje.addEventListener("input", function () {
+            const texto = this.value.toLowerCase();
+            let tipoDetectado = "";
+
+            if (texto.includes("compra")) {
+                tipoDetectado = "Compra";
+            } else if (texto.includes("venta")) {
+                tipoDetectado = "Venta";
+            }
+
+            if (!tipoDetectado) {
+                avisoTipo.textContent = "";
+                return;
+            }
+
+            if (tipoSolicitud.value !== tipoDetectado) {
+                tipoSolicitud.value = tipoDetectado;
+                tipoSolicitud.dispatchEvent(new Event("change"));
+            }
+            avisoTipo.textContent = `Tipo de solicitud detectado: ${tipoDetectado}.`;
         });
 
         // Valida el formulario e informa que el envío aún no está configurado.
